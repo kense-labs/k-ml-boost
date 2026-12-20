@@ -1,6 +1,6 @@
 # k-ml-boost
 
-K1689 · 梯度提升 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1689 · 梯度提升 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 均方误差梯度提升决策树桩（GBDT）拟合器，迭代拟合负梯度残差并验证训练 MSE 严格不升。
 
@@ -11,7 +11,7 @@ K1689 · 梯度提升 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ml_boost;`：
 
 ```sh
-k add kense-labs/k-ml-boost --version "^0.1.0"
+k add kense-labs/k-ml-boost --version "^0.1.1"
 k lock
 k audit
 ```
