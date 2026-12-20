@@ -1,7 +1,7 @@
 namespace ml_boost;
 
 import std;
-import .internal.core;
+import .internal.ml_boost_core;
 
 struct BoostResult {
     ok:        bool    = false,
@@ -27,7 +27,7 @@ fn fit_boost(xs: const f64[:], ys: const f64[:], rounds: i64, lr: f64) -> BoostR
     mean_y /= (n * 1.0);
     var out = BoostResult { ok: true, rc: 0, rounds: rounds, .. };
     for i in 0..n { out.preds[i] = mean_y; }
-    out.init_mse = core::mse_of(ys, out.preds[..], n);
+    out.init_mse = ml_boost_core::mse_of(ys, out.preds[..], n);
 
     for r in 0..rounds {
         var res: f64[16] = [0.0; 16];
@@ -62,6 +62,6 @@ fn fit_boost(xs: const f64[:], ys: const f64[:], rounds: i64, lr: f64) -> BoostR
             out.preds[j] += lr * (if xs[j] <= best_th { best_lv } else { best_rv });
         }
     }
-    out.final_mse = core::mse_of(ys, out.preds[..], n);
+    out.final_mse = ml_boost_core::mse_of(ys, out.preds[..], n);
     return out;
 }

@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_boost_core;
 
 import std;
 
