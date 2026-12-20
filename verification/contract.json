@@ -1,0 +1,8 @@
+{
+  "scope": "均方误差梯度提升决策树桩（GBDT）拟合器，迭代拟合负梯度残差并验证训练 MSE 严格不升。",
+  "domain": "提升轮数、学习率收缩因子与样本数共 24 组状态。",
+  "mutant": [
+    "    if n < 2 || n > 16 || ys.len != n || rounds < 1 || rounds > 10 || lr <= 0.0 || lr > 1.0 {",
+    "    if n < 2 || n > 16 || ys.len != n || rounds < 1 || rounds >= 10 || lr <= 0.0 || lr > 1.0 {"
+  ]
+}
