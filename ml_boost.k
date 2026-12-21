@@ -12,12 +12,12 @@ struct BoostResult {
     preds:     f64[16] = [0.0; 16],
 }
 
-fn boost_diagnostic(rc: i64) -> const u8[:] {
+inline fn boost_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid sample size, boosting rounds, or learning rate";
 }
 
-fn fit_boost(xs: const f64[:], ys: const f64[:], rounds: i64, lr: f64) -> BoostResult {
+inline fn fit_boost(xs: const f64[:], ys: const f64[:], rounds: i64, lr: f64) -> BoostResult {
     let n = xs.len;
     if n < 2 || n > 16 || ys.len != n || rounds < 1 || rounds > 10 || lr <= 0.0 || lr > 1.0 {
         return BoostResult { ok: false, rc: 1, .. };
